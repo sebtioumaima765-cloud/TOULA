@@ -1,0 +1,456 @@
+# Kids English World — Living Letters Style
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids English World | by Oumaima</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Fredoka',sans-serif;
+    overflow-x:hidden;
+    background:
+    radial-gradient(circle at top left,#ffe4f3,#ffd0e8 30%,transparent 30%),
+    radial-gradient(circle at bottom right,#c7f1ff,#dff7ff 30%,transparent 30%),
+    linear-gradient(135deg,#fff7fb,#eef9ff,#fff9df);
+    min-height:100vh;
+}
+
+/* FLOATING STARS */
+
+.star{
+    position:fixed;
+    font-size:25px;
+    animation:float 6s infinite ease-in-out;
+    opacity:0.5;
+    z-index:-1;
+}
+
+.s1{top:20px;left:30px;}
+.s2{top:120px;right:70px;animation-delay:1s;}
+.s3{bottom:80px;left:90px;animation-delay:2s;}
+.s4{bottom:50px;right:40px;animation-delay:3s;}
+
+@keyframes float{
+    0%{transform:translateY(0px) rotate(0deg);}
+    50%{transform:translateY(-15px) rotate(8deg);}
+    100%{transform:translateY(0px) rotate(0deg);}
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:35px 20px 10px;
+}
+
+header h1{
+    font-size:58px;
+    color:#ff4ca0;
+    text-shadow:4px 4px white;
+}
+
+header p{
+    color:#666;
+    font-size:22px;
+    margin-top:10px;
+}
+
+/* MAIN DISPLAY */
+
+.hero{
+    width:92%;
+    max-width:620px;
+    margin:25px auto;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(12px);
+    border-radius:40px;
+    padding:35px 20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(255,255,255,0.4);
+    border-radius:50%;
+    top:-80px;
+    right:-50px;
+}
+
+#emoji{
+    font-size:65px;
+    animation:bounce 2s infinite;
+}
+
+#bigText{
+    font-size:150px;
+    font-weight:700;
+    line-height:1;
+    color:#ff4ca0;
+    text-shadow:5px 5px rgba(255,255,255,0.9);
+    animation:jump 0.4s;
+}
+
+#word{
+    font-size:55px;
+    color:#4f7dff;
+    margin-top:10px;
+}
+
+@keyframes jump{
+    0%{transform:scale(0.6) rotate(-10deg);}
+    100%{transform:scale(1) rotate(0deg);}
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+/* SECTIONS */
+
+.section{
+    width:94%;
+    margin:30px auto;
+    background:rgba(255,255,255,0.72);
+    backdrop-filter:blur(10px);
+    border-radius:35px;
+    padding:30px 20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.section h2{
+    text-align:center;
+    margin-bottom:28px;
+    color:#555;
+    font-size:38px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(95px,1fr));
+    gap:18px;
+}
+
+/* LETTERS */
+
+.letter-card{
+    height:110px;
+    border-radius:30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    color:white;
+    cursor:pointer;
+    transition:0.25s;
+    user-select:none;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(255,105,180,0.25);
+    background:linear-gradient(135deg,#ff6ab6,#ff9ed2);
+}
+
+.letter-card::before{
+    content:"✨";
+    position:absolute;
+    top:8px;
+    right:10px;
+    font-size:18px;
+}
+
+.letter-card:hover{
+    transform:translateY(-8px) scale(1.06) rotate(-2deg);
+}
+
+.letter-card:active{
+    transform:scale(0.95);
+}
+
+/* NUMBERS */
+
+.number-card{
+    height:110px;
+    border-radius:30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+    color:white;
+    cursor:pointer;
+    transition:0.25s;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,140,255,0.22);
+    background:linear-gradient(135deg,#5fa8ff,#89f7fe);
+}
+
+.number-card::before{
+    content:"⭐";
+    position:absolute;
+    top:8px;
+    right:10px;
+    font-size:18px;
+}
+
+.number-card:hover{
+    transform:translateY(-8px) scale(1.06) rotate(2deg);
+}
+
+.number-card:active{
+    transform:scale(0.95);
+}
+
+/* COLORS */
+
+.color-card{
+    height:120px;
+    border-radius:30px;
+    cursor:pointer;
+    border:5px solid white;
+    transition:0.25s;
+    box-shadow:0 10px 20px rgba(0,0,0,0.12);
+    position:relative;
+}
+
+.color-card::after{
+    content:"🎨";
+    position:absolute;
+    top:8px;
+    right:10px;
+    font-size:20px;
+}
+
+.color-card:hover{
+    transform:scale(1.08) rotate(-2deg);
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:#666;
+    font-size:18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+    header h1{
+        font-size:42px;
+    }
+
+    #bigText{
+        font-size:100px;
+    }
+
+    #word{
+        font-size:40px;
+    }
+
+    .section h2{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="star s1">⭐</div>
+<div class="star s2">🌈</div>
+<div class="star s3">☁️</div>
+<div class="star s4">✨</div>
+
+<header>
+<h1>🌈 Kids English World</h1>
+<p>Learn Letters, Numbers & Colors 🎀</p>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div id="emoji">🔤</div>
+
+<div id="bigText">A</div>
+
+<div id="word">A</div>
+
+</div>
+
+<!-- LETTERS -->
+
+<div class="section">
+<h2>🔤 Letters</h2>
+<div class="grid" id="lettersContainer"></div>
+</div>
+
+<!-- NUMBERS -->
+
+<div class="section">
+<h2>🔢 Numbers</h2>
+<div class="grid" id="numbersContainer"></div>
+</div>
+
+<!-- COLORS -->
+
+<div class="section">
+<h2>🎨 Colors</h2>
+<div class="grid" id="colorsContainer"></div>
+</div>
+
+<footer>
+Made with 💖 by Oumaima
+</footer>
+
+<script>
+
+/* LETTERS */
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+/* NUMBERS */
+
+const numbers = [
+"Zero","One","Two","Three","Four",
+"Five","Six","Seven","Eight","Nine",
+"Ten","Eleven","Twelve","Thirteen","Fourteen",
+"Fifteen","Sixteen","Seventeen","Eighteen","Nineteen",
+"Twenty"
+];
+
+/* COLORS */
+
+const colors = [
+{name:"Red",value:"#ff4d4d"},
+{name:"Blue",value:"#4d88ff"},
+{name:"Green",value:"#52ff8f"},
+{name:"Yellow",value:"#ffe44d"},
+{name:"Orange",value:"#ff944d"},
+{name:"Purple",value:"#b84dff"},
+{name:"Pink",value:"#ff66c4"},
+{name:"Brown",value:"#8b5a2b"},
+{name:"Black",value:"#222"},
+{name:"White",value:"#fff"},
+{name:"Gray",value:"#999"},
+{name:"Cyan",value:"#4dffff"}
+];
+
+const lettersContainer = document.getElementById("lettersContainer");
+const numbersContainer = document.getElementById("numbersContainer");
+const colorsContainer = document.getElementById("colorsContainer");
+
+/* CREATE LETTERS */
+
+letters.forEach(letter=>{
+
+    let card = document.createElement("div");
+
+    card.className = "letter-card";
+
+    card.innerHTML = letter;
+
+    card.onclick = ()=> play(letter,letter,"🔤");
+
+    lettersContainer.appendChild(card);
+
+});
+
+/* CREATE NUMBERS */
+
+numbers.forEach((num,index)=>{
+
+    let card = document.createElement("div");
+
+    card.className = "number-card";
+
+    card.innerHTML = index;
+
+    card.onclick = ()=> play(index,num,"🔢");
+
+    numbersContainer.appendChild(card);
+
+});
+
+/* CREATE COLORS */
+
+colors.forEach(color=>{
+
+    let card = document.createElement("div");
+
+    card.className = "color-card";
+
+    card.style.background = color.value;
+
+    card.onclick = ()=>{
+
+        document.body.style.background = color.value;
+
+        play("🎨",color.name,"🎨");
+
+    }
+
+    colorsContainer.appendChild(card);
+
+});
+
+/* PLAY */
+
+function play(big,text,emoji){
+
+    document.getElementById("bigText").innerHTML = big;
+
+    document.getElementById("word").innerHTML = text;
+
+    document.getElementById("emoji").innerHTML = emoji;
+
+    let bigText = document.getElementById("bigText");
+
+    bigText.style.animation = "none";
+
+    void bigText.offsetWidth;
+
+    bigText.style.animation = "jump 0.4s";
+
+    speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+
+    speech.rate = 0.75;
+
+    speech.pitch = 1.35;
+
+    speech.volume = 1;
+
+    speechSynthesis.speak(speech);
+
+}
+
+</script>
+
+</body>
+</html>
+```
